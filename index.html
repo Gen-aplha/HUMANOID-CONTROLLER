@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b16"><meta name="description" content="NEXORA LIFE — outside-phone robot controller">
+  <title>NEXORA LIFE | Controller</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">N</span><span>NEXORA <b>LIFE</b><small>ROBOT CONTROLLER</small></span></a>
+  <div class="top-status"><span class="pulse"></span><span id="connectionLabel">NOT CONNECTED</span></div>
+</header>
+<main class="shell">
+  <section class="welcome">
+    <div><p class="eyebrow">OUTSIDE PHONE INTERFACE</p><h1>Your robot.<br><span>At your command.</span></h1><p class="sub">Connect to your robot's local controller to use live camera and movement controls.</p></div>
+    <div class="robot-orb"><div class="orb-ring"></div><div class="orb-core">N</div></div>
+  </section>
+  <section class="connect panel">
+    <div class="section-head"><div><p class="eyebrow">01 / CONNECTION</p><h2>Robot connection</h2></div><span class="tag" id="connectionTag">DEMO MODE</span></div>
+    <label for="endpoint">ESP32 controller address</label>
+    <div class="connect-row"><input id="endpoint" type="url" inputmode="url" placeholder="http://192.168.4.1" autocomplete="url"><button id="connectBtn" class="primary">Connect</button></div>
+    <p class="hint">Enter the local address only after the ESP32 controller API has been configured. This page does not configure the hardware.</p>
+    <p id="connectionMessage" class="message" aria-live="polite">Controls are in preview mode. No motor commands will be sent.</p>
+  </section>
+  <div class="main-grid">
+    <section class="panel camera-panel">
+      <div class="section-head"><div><p class="eyebrow">02 / VISION</p><h2>Live camera</h2></div><span class="tag">INSIDE PHONE</span></div>
+      <div class="camera-frame" id="cameraFrame"><video id="cameraVideo" playsinline autoplay muted></video><div class="camera-empty" id="cameraEmpty"><div class="camera-icon">◉</div><b>Camera feed not connected</b><span>Paste a stream URL below when the inside-phone stream is ready.</span></div><span class="live-chip"><i></i> LIVE</span></div>
+      <label for="cameraUrl">Inside-phone camera stream URL</label><div class="connect-row"><input id="cameraUrl" type="url" inputmode="url" placeholder="https://… or local stream URL"><button id="loadCameraBtn" class="secondary">Load</button></div>
+      <p class="hint">A compatible video stream endpoint is required. Camera streaming is not active until both apps and the stream service are implemented.</p>
+      <button id="castBtn" class="cast-btn">▣ &nbsp; Cast camera video (supported devices)</button>
+    </section>
+    <section class="panel drive-panel">
+      <div class="section-head"><div><p class="eyebrow">03 / MOVEMENT</p><h2>Drive controls</h2></div><span class="tag">MANUAL</span></div>
+      <div class="drive-pad" aria-label="Robot movement controls">
+        <button class="drive-key up" data-move="forward" aria-label="Forward">▲</button>
+        <button class="drive-key left" data-move="left" aria-label="Left">◀</button>
+        <button class="drive-key stop" data-move="stop" aria-label="Stop">■<small>STOP</small></button>
+        <button class="drive-key right" data-move="right" aria-label="Right">▶</button>
+        <button class="drive-key down" data-move="backward" aria-label="Backward">▼</button>
+      </div>
+      <p id="driveMessage" class="message" aria-live="polite">Preview only — connect a configured controller to send commands.</p>
+      <p class="hint">Use on a clear, level test area with an adult supervising. Keep the STOP control accessible. Stop if the robot behaves unexpectedly.</p>
+    </section>
+  </div>
+  <div class="lower-grid">
+    <section class="panel voice-panel"><div class="section-head"><div><p class="eyebrow">04 / VOICE</p><h2>Voice commands</h2></div><span class="tag">BROWSER SUPPORT</span></div>
+      <p class="sub">Try saying: “forward”, “left”, “right”, “backward” or “stop”.</p>
+      <button id="voiceBtn" class="voice-button"><span>🎙</span><span id="voiceLabel">Start listening</span></button><p id="voiceResult" class="message" aria-live="polite">Microphone permission may be required.</p>
+    </section>
+    <section class="panel status-panel"><div class="section-head"><div><p class="eyebrow">05 / SYSTEM</p><h2>Robot status</h2></div><span class="tag">LIVE WHEN CONNECTED</span></div>
+      <div class="status-list"><div><span>Controller</span><b id="controllerStatus">Offline</b></div><div><span>Camera</span><b id="cameraStatus">Not connected</b></div><div><span>Obstacle sensor</span><b>Not reported</b></div><div><span>Drive mode</span><b>Manual</b></div></div>
+    </section>
+  </div>
+  <section class="panel note-panel"><div class="note-icon">ⓘ</div><div><b>Build status</b><p>This is the first outside-phone web interface. The visual controls and browser voice recognition are implemented. Actual movement requires a matching ESP32 API; live video requires a compatible stream from the Redmi phone inside the robot. TV casting depends on browser and receiver support.</p></div></section>
+  <footer><span>NEXORA LIFE</span><span>BUILT FOR HUMANOID V1</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
