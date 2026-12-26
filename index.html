@@ -8,11 +8,11 @@
 <body>
 <header class="topbar">
   <a class="brand" href="#"><span class="brand-mark">N</span><span>NEXORA <b>LIFE</b><small>ROBOT CONTROLLER</small></span></a>
-  <div class="top-status"><span class="pulse"></span><span id="connectionLabel">NOT CONNECTED</span></div>
+  <div class="top-status"><span class="pulse"></span><span id="connectionLabel">NOT CONNECTED</span><span id="faceSyncLabel" style="font-size:10px;margin-left:10px;color:#ffb65b">FACE LINK CONNECTING</span></div>
 </header>
 <main class="shell">
   <section class="welcome">
-    <div><p class="eyebrow">OUTSIDE PHONE INTERFACE</p><h1>Your robot.<br><span>At your command.</span></h1><p class="sub">Connect to your robot's local controller to use live camera and movement controls.</p></div>
+    <div><p class="eyebrow">OUTSIDE PHONE INTERFACE</p><h1>Your robot.<br><span>At your command.</span></h1><p class="sub">Connect to your robot's local controller to use live camera and movement controls. Voice activity is synced to the inside-phone face.</p></div>
     <div class="robot-orb"><div class="orb-ring"></div><div class="orb-core">N</div></div>
   </section>
   <section class="connect panel">
@@ -52,7 +52,7 @@
       <div class="status-list"><div><span>Controller</span><b id="controllerStatus">Offline</b></div><div><span>Camera</span><b id="cameraStatus">Not connected</b></div><div><span>Obstacle sensor</span><b>Not reported</b></div><div><span>Drive mode</span><b>Manual</b></div></div>
     </section>
   </div>
-  <section class="panel note-panel"><div class="note-icon">ⓘ</div><div><b>Build status</b><p>This is the first outside-phone web interface. The visual controls and browser voice recognition are implemented. Actual movement requires a matching ESP32 API; live video requires a compatible stream from the Redmi phone inside the robot. TV casting depends on browser and receiver support.</p></div></section>
+  <section class="panel note-panel"><div class="note-icon">ⓘ</div><div><b>Build status</b><p>Inside/outside phone face-state synchronization is implemented. Voice activity on this controller sends listening and thinking states to the inside phone. Actual movement requires a matching ESP32 API; live video requires a compatible stream from the Redmi phone inside the robot. AI reply playback still needs to be connected to the face-speaking state.</p></div></section>
   <footer><span>NEXORA LIFE</span><span>BUILT FOR HUMANOID V1</span></footer>
 </main>
 <script src="app.js"></script>
